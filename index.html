@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <body style="display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background-color: #f0f0f0; font-family: Arial, sans-serif;">
+        <div class="wrapper" style="text-align: center; background-color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+            <h1 style="color: #333; margin-bottom: 1rem;">Stop Watch</h1>
+            <p style="font-size: 2.5rem; font-weight: bold; color: #444; margin: 1.5rem 0;"><span id="seconds">00</span>:<span id="milliseconds">00</span></p>
+            <button id="startStop" style="padding: 0.5rem 1rem; margin: 0.5rem; font-size: 1rem; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 5px;">Start</button>
+            <button id="stop" style="padding: 0.5rem 1rem; margin: 0.5rem; font-size: 1rem; cursor: pointer; background-color: #f44336; color: white; border: none; border-radius: 5px;">Stop</button>
+            <button id="reset" style="padding: 0.5rem 1rem; margin: 0.5rem; font-size: 1rem; cursor: pointer; background-color: #2196F3; color: white; border: none; border-radius: 5px;">Reset</button>
+        </div>
+        <script>
+            window.onload = function() {
+                var seconds = 0;
+                var milliseconds = 0;
+                var appendMilliseconds = document.getElementById("milliseconds");
+                var appendSeconds = document.getElementById("seconds");
+                var buttonStart = document.getElementById('startStop');
+                var buttonStop = document.getElementById('stop');
+                var buttonReset = document.getElementById('reset');
+                var Interval;
+                buttonStart.onclick = function() {
+                    clearInterval(Interval);
+                    Interval = setInterval(startTimer, 10);
+                }
+                buttonStop.onclick = function() {
+                    clearInterval(Interval);
+                }
+                buttonReset.onclick = function() {
+                    clearInterval(Interval);
+                    milliseconds = 0;
+                    seconds = 0;
+                    appendMilliseconds.innerHTML = "00";
+                    appendSeconds.innerHTML = "00";
+                }
+                function startTimer() {
+                    milliseconds++;
+                    if(milliseconds <= 9) {
+                        appendMilliseconds.innerHTML = "0" + milliseconds;
+                    }
+                    if(milliseconds > 9) {
+                        appendMilliseconds.innerHTML = milliseconds;
+                    }
+                    if(milliseconds > 99) {
+                        seconds++;
+                        appendSeconds.innerHTML = "0" + seconds;
+                        milliseconds = 0;
+                        appendMilliseconds.innerHTML = "0" + 0;
+                    }
+                    if(seconds > 9) {
+                        appendSeconds.innerHTML = seconds;
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
